@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastrar Empregado</title>
+</head>
+<body>
+    <h1>Novo Empregado</h1>
+    <form th:action="@{/empregados}" th:object="${empregado}" method="post">
+        Nome: <input type="text" th:field="*{nome}"/><br/>
+        Email: <input type="email" th:field="*{email}"/><br/>
+        Cargo: <input type="text" th:field="*{cargo}"/><br/>
+        Salário: <input type="number" step="0.01" th:field="*{salario}"/><br/>
+        Data Admissão: <input type="date" th:field="*{dataAdmissao}"/><br/>
+        <button type="submit">Salvar</button>
+    </form>
+    <a th:href="@{/empregados}">Voltar</a>
+</body>
+</html>

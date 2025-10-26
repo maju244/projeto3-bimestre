@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<h1>Campi</h1>
+<a th:href="@{/campus/create}">Novo campus</a>
+<table>
+<tr><th>Nome</th><th>Endereço</th><th>Ações</th></tr>
+<tr th:each="c : ${campi}">
+  <td th:text="${c.nome}">Nome</td>
+  <td th:text="${c.endereco}">Endereço</td>
+  <td>
+    <a th:href="@{|/campus/edit/${c.id}|}">Editar</a>
+    <form th:action="@{|/campus/delete/${c.id}|}" method="post" style="display:inline">
+      <button type="submit">Excluir</button>
+    </form>
+  </td>
+</tr>
+</table>
+</body>
+</html>

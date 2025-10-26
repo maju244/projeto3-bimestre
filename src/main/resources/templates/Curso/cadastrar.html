@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<h1>Cadastrar Curso</h1>
+<form th:action="@{/curso/save}" th:object="${curso}" method="post">
+  <label>Nome: <input th:field="*{nome}"/></label><br/>
+  <label>Campus:
+    <select th:field="*{campus}">
+      <option value="">--</option>
+      <option th:each="c : ${campi}" th:value="${c.id}" th:text="${c.nome}"></option>
+    </select>
+  </label><br/>
+  <button type="submit">Salvar</button>
+</form>
+</body>
+</html>
